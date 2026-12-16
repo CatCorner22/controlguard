@@ -66,7 +66,6 @@ def page(result: str | None = None, error: bool = False, *, submitted: str | Non
 
 class Handler(BaseHTTPRequestHandler):
     ledger: Ledger
-    port: int
     origins: set[str]
 
     def _send(self, status: HTTPStatus, content: str) -> None:
@@ -130,7 +129,6 @@ def serve(port: int, ledger: Ledger) -> None:
 
     BoundHandler.ledger = ledger
     with ThreadingHTTPServer(("127.0.0.1", port), BoundHandler) as server:
-        BoundHandler.port = server.server_port
         BoundHandler.origins = {f"http://{host}:{server.server_port}" for host in ("localhost", "127.0.0.1")}
         print(f"ControlGuard: http://127.0.0.1:{server.server_port}", flush=True)
         try:
